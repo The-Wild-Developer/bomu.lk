@@ -36,6 +36,9 @@ export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
   ButtonVariantsProps {
   children: React.ReactNode;
+  href?: string;
+  target?: string;
+  rel?: string;
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -44,13 +47,23 @@ const Button: React.FC<ButtonProps> = ({
   width,
   className,
   children,
+  href,
+  target,
+  rel,
   ...props
 }) => {
+  const classes = cn(buttonVariants({ variant, fontSize, width, className }));
+
+  if (href) {
+    return (
+      <a href={href} target={target} rel={rel} className={classes}>
+        {children}
+      </a>
+    );
+  }
+
   return (
-    <button
-      className={cn(buttonVariants({ variant, fontSize, width, className }))}
-      {...props}
-    >
+    <button className={classes} {...props}>
       {children}
     </button>
   );

@@ -1,0 +1,17 @@
+{
+  "defaultCount": 0,
+  "likes": 0,
+  "dislikes": 0,
+  "loves": 1,
+  "sads": 0,
+  "angries": 0,
+  "reviews": [
+    {
+      "id": "1798125145667-fviuqo",
+      "stars": 5,
+      "name": "",
+      "comment": "",
+      "createdAt": "2026-12-24T15:12:25.667Z"
+    }
+  ]
+}

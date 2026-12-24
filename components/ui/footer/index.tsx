@@ -74,14 +74,14 @@ const Footer = () => {
           </div>
 
           <div className="flex flex-col gap-7 lg:order-1 lg:flex-row">
-            <div className="flex justify-center gap-7 lg:order-2">
+            {/* <div className="flex justify-center gap-7 lg:order-2">
               <Text size="xs" weight={600} family="poppins" color="white/900">
                 Privacy Policy
               </Text>
               <Text size="xs" weight={600} family="poppins" color="white/900">
                 Term of Use
               </Text>
-            </div>
+            </div> */}
 
             <Text
               family="poppins"

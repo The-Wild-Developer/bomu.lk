@@ -7,7 +7,7 @@ import Button from "@/ui/button";
 import Heading from "@/ui/head";
 import Text from "@/ui/text";
 import { useLanguage } from "@/hooks/languageContext";
-import { copy } from "@/lib/copy";
+import { copy, siteContact } from "@/lib/copy";
 import { cn } from "@/lib/utils";
 
 export default function PromoBanner() {
@@ -52,16 +52,12 @@ export default function PromoBanner() {
             </Text>
           </div>
           <Button
+            href={`tel:+${siteContact.phoneIntl}`}
             fontSize="sm"
             className={cn(
               "inline-flex items-center gap-2 py-3 md:text-base",
               sinhala && "font-sinhala",
             )}
-            onClick={() =>
-              document
-                .getElementById("contact")
-                ?.scrollIntoView({ behavior: "smooth" })
-            }
           >
             <CallIcon stroke="#FEFEFE" className="h-5 w-5" />
             {promo.button}

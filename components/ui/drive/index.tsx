@@ -30,7 +30,7 @@ export default function DriveSection() {
           <div className="mx-auto flex w-fit items-center gap-3">
             <span
               aria-hidden
-              className="h-1.5 w-8 rounded-full bg-[#ffc95c] sm:w-12"
+              className="h-1.5 w-8 rounded-full bg-gradient-to-r from-[#FFB800] to-[#FF5F8F] sm:w-12"
             />
             <Heading
               as="h2"
@@ -44,7 +44,7 @@ export default function DriveSection() {
             </Heading>
             <span
               aria-hidden
-              className="h-1.5 w-8 rounded-full bg-[#ffc95c] sm:w-12"
+              className="h-1.5 w-8 rounded-full bg-gradient-to-r from-[#FFB800] to-[#FF5F8F] sm:w-12"
             />
           </div>
           <Text

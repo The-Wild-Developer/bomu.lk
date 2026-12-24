@@ -91,4 +91,108 @@
     width: 100%;
     text-align: left;
   }
+
+  .animate-review-star {
+    animation: review-star 2.8s ease-in-out infinite;
+  }
+
+  .animate-review-like {
+    animation: review-like 2.2s ease-in-out infinite;
+  }
+
+  .animate-review-dislike {
+    animation: review-dislike 2.4s ease-in-out infinite;
+  }
+
+  .animate-review-love {
+    animation: review-love 1.6s ease-in-out infinite;
+  }
+
+  .animate-review-sad {
+    animation: review-sad 3s ease-in-out infinite;
+  }
+
+  .animate-review-angry {
+    animation: review-angry 2.6s ease-in-out infinite;
+  }
+}
+
+@keyframes review-star {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.1) rotate(8deg);
+  }
+}
+
+@keyframes review-like {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  45% {
+    transform: translateY(-4px) rotate(-8deg);
+  }
+}
+
+@keyframes review-dislike {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  45% {
+    transform: translateY(4px) rotate(8deg);
+  }
+}
+
+@keyframes review-love {
+  0%, 100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.14);
+  }
+  35% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes review-sad {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(3px) rotate(-6deg);
+  }
+}
+
+@keyframes review-angry {
+  0%, 60%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  68% {
+    transform: translateX(-2px) rotate(-5deg);
+  }
+  76% {
+    transform: translateX(2px) rotate(5deg);
+  }
+  84% {
+    transform: translateX(-2px) rotate(-4deg);
+  }
+  92% {
+    transform: translateX(2px) rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-review-star,
+  .animate-review-like,
+  .animate-review-dislike,
+  .animate-review-love,
+  .animate-review-sad,
+  .animate-review-angry {
+    animation: none;
+  }
 }

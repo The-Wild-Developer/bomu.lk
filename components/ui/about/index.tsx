@@ -24,7 +24,7 @@ export default function AboutSection() {
           <div className="flex w-fit items-center gap-3">
             <span
               aria-hidden
-              className="w-1.5 self-stretch rounded-full bg-[#ffc95c]"
+              className="w-1.5 self-stretch rounded-full bg-gradient-to-b from-[#FFB800] to-[#FF5F8F]"
             />
             <Heading
               as="h2"

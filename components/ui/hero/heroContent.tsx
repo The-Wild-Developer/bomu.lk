@@ -1,10 +1,11 @@
 "use client";
 
+import { WhatsAppIcon } from "@/ui/assets/svg";
 import Button from "@/ui/button";
 import Heading from "@/ui/head";
 import Text from "@/ui/text";
 import { useLanguage } from "@/hooks/languageContext";
-import { copy } from "@/lib/copy";
+import { copy, siteContact } from "@/lib/copy";
 import { cn } from "@/lib/utils";
 
 export default function HeroContent() {
@@ -33,9 +34,16 @@ export default function HeroContent() {
         </Text>
       </div>
       <Button
+        href={`https://wa.me/${siteContact.phoneIntl}`}
+        target="_blank"
+        rel="noopener noreferrer"
         fontSize="sm"
-        className={cn("px-14 py-3 md:text-lg", language === "si" && "font-sinhala")}
+        className={cn(
+          "inline-flex items-center gap-2 px-10 py-3 md:text-lg",
+          language === "si" && "font-sinhala",
+        )}
       >
+        <WhatsAppIcon fill="#FEFEFE" className="h-5 w-5 shrink-0" />
         {text.heroButton}
       </Button>
     </div>

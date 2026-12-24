@@ -1,23 +1,16 @@
 export type Language = "en" | "si";
 
-const teamMembers = [
-  {
-    name: "Alex Perera",
-    designation: {
-      en: "Team leader",
-      si: "කණ්ඩායම් නායක",
-    },
-    email: "alex@example.com",
-    phone: "94770000001",
-    image: "/images/avatar.jpg",
-  },
-] as const;
+export const siteContact = {
+  email: "bomu1314@gmail.com",
+  phoneDisplay: "0740801314",
+  phoneIntl: "94740801314",
+} as const;
 
 export function navLabel(language: Language, id: string) {
   const labels = copy[language].nav;
 
   if (id === "contact-us") return labels.contact;
-  if (id === "home" || id === "about" || id === "team") return labels[id];
+  if (id === "home" || id === "about" || id === "reviews") return labels[id];
 
   return id;
 }
@@ -27,14 +20,14 @@ export const copy = {
     nav: {
       home: "Home",
       about: "About",
-      team: "Team",
+      reviews: "Reviews",
       contact: "Contact Us",
     },
     heroTitleLead: "Had a drink? We'll drive you",
     heroTitleAccent: "and your car home.",
     heroBody:
       "Call us from wherever you've been drinking. We come to you, take the wheel of your own vehicle, and drive you home or anywhere else you need to go.",
-    heroButton: "Call a driver",
+    heroButton: "Book a driver",
     bannerCaption: "We drive you and your car\nhome safely.",
     footerSlogan: "Your car. Our driver. Home safe.",
     promo: {
@@ -53,18 +46,31 @@ export const copy = {
       submit: "Send message",
       sent: "Message sent. We'll call you back.",
     },
-    team: {
-      title: "Team",
-      lead: "One person to call, and a team of sober drivers behind them.",
-      paragraphs: [
-        "Alex Perera leads the team. When the night should end, you call or message one person. Tell him where you are, where you need to go, and what you are driving. He sends a sober driver to that spot, and the fare is agreed before you leave.",
-        "He stays the person you reach. If the plan changes, if friends are still inside, or if you want to stop somewhere else on the way, you say so on that same call. The driver who arrives is the one he sent.",
-        "The drivers on the team stay off the drink so you don't have to drive. When they arrive, you hand over the keys and they take charge of your vehicle. They drive it with care and park it at your home or destination, with you as a passenger the whole way.",
-        "They collect you from the bar, the party, the wedding, or a friend's house. The trip starts when you are ready to leave and finishes at your doorstep, not on the road. Any night, one call is enough.",
-      ],
-      call: "Call",
-      whatsapp: "WhatsApp",
-      members: teamMembers,
+    reviews: {
+      title: "Reviews",
+      lead: "Rate the ride with stars, or tap a reaction.",
+      stars: "Your rating",
+      starLabel: "stars",
+      submit: "Submit rating",
+      thanks: "Thanks for your rating.",
+      needStars: "Please choose a star rating.",
+      saveError: "Could not save your rating. Please try again.",
+      like: "Like",
+      dislike: "Dislike",
+      love: "Love",
+      sad: "Sad",
+      angry: "Angry",
+      reacted: "Thanks for your reaction.",
+      alreadyRated: "You already sent a rating.",
+      alreadyVoted: "You already sent a reaction.",
+      starCard: "Rating",
+      likeCard: "Like",
+      dislikeCard: "Dislike",
+      loveCard: "Love",
+      sadCard: "Sad",
+      angryCard: "Angry",
+      averageLabel: "average rating",
+      noReviews: "No ratings yet",
     },
     about: {
       title: "About us",
@@ -114,7 +120,7 @@ export const copy = {
       },
       {
         title: "Clear Fare",
-        body: "Price agreed before we go",
+        body: "Minimum fare",
       },
       {
         title: "Your vehicle",
@@ -130,7 +136,7 @@ export const copy = {
     nav: {
       home: "මුල් පිටුව",
       about: "අප ගැන",
-      team: "කණ්ඩායම",
+      reviews: "ඇගයීම්",
       contact: "අප අමතන්න",
     },
     heroTitleLead: "බීලාද? අපි ඔබවත් ඔබේ වාහනයත්",
@@ -156,18 +162,31 @@ export const copy = {
       submit: "පණිවිඩය යවන්න",
       sent: "පණිවිඩය ලැබුණා. අපි ඔබට ආපසු අමතනවා.",
     },
-    team: {
-      title: "කණ්ඩායම",
-      lead: "අමතන්න ඕන එක් අයෙක්. ඔවුන් පිටුපස බී නැති රියදුරු කණ්ඩායමක්.",
-      paragraphs: [
-        "Alex Perera කණ්ඩායම් නායකයා. රෑ ඉවර කරන්න ඕන වෙලාවේ ඔබ අමතන්නේ එක් අයෙක්. ඔබ ඉන්න තැන, යන්න ඕන තැන සහ ඔබේ වාහනය මොකක්ද කියලා ඔහුට කියන්න. ඔහු ඒ තැනට බී නැති රියදුරෙක් එවනවා. පිටත් වෙන්න කලින් ගාස්තුව එකඟ වෙනවා.",
-        "ඔබට ළඟා වෙන්න පුළුවන් අය ඔහු. සැලැස්ම වෙනස් වුණාම, යාළුවෝ තාම ඇතුළේ ඉඳලා නම්, නැත්නම් යන අතරමගදී වෙන තැනකට යන්න ඕන නම්, ඒකම ඇමතුමෙන් කියන්න. එන රියදුරා ඔහු එවපු කෙනා.",
-        "කණ්ඩායමේ රියදුරෝ බොන්නේ නැහැ, ඒ නිසා ඔබට පදවන්න ඕන නැහැ. ඔවුන් ආවම ඔබ යතුරු දෙන්න, ඔවුන් ඔබේ වාහනය භාරගන්නවා. ඔවුන් එය ප්‍රවේශමෙන් පදවලා ඔබේ ගෙදර හෝ ඔබ යන තැන නවත්වනවා. ඔබ මුළු ගමනේම මගියෙක්.",
-        "බාර් එකෙන්, සාදයෙන්, මංගල උත්සවයෙන් හෝ යාළුවෙක්ගේ ගෙදරින් ඔබව ගෙනියනවා. ගමන පටන් ගන්නේ ඔබ යන්න සූදානම් වුණාම. ඉවර වෙන්නේ පාරේ නෙවෙයි, ගෙදර දොරකඩින්. ඕනෑම රාත්‍රියක, ඇමතුමක් ඇති.",
-      ],
-      call: "අමතන්න",
-      whatsapp: "WhatsApp",
-      members: teamMembers,
+    reviews: {
+      title: "ඇගයීම්",
+      lead: "ගමනට තරු දෙන්න, නැත්නම් ප්‍රතිචාරයක් ඔබන්න.",
+      stars: "ඔබේ ඇගයීම",
+      starLabel: "තරු",
+      submit: "ඇගයීම යවන්න",
+      thanks: "ඔබේ ඇගයීමට ස්තුතියි.",
+      needStars: "කරුණාකර තරු ඇගයීමක් තෝරන්න.",
+      saveError: "ඇගයීම සුරැකිය නොහැකි විය. නැවත උත්සාහ කරන්න.",
+      like: "Like",
+      dislike: "Dislike",
+      love: "ආදරය",
+      sad: "දුක",
+      angry: "කේන්තිය",
+      reacted: "ඔබේ ප්‍රතිචාරයට ස්තුතියි.",
+      alreadyRated: "ඔබ දැනටමත් ඇගයීමක් යවා ඇත.",
+      alreadyVoted: "ඔබ දැනටමත් ප්‍රතිචාරයක් යවා ඇත.",
+      starCard: "ඇගයීම",
+      likeCard: "කැමතියි",
+      dislikeCard: "අකමැතියි",
+      loveCard: "ආදරය",
+      sadCard: "දුක",
+      angryCard: "කේන්තිය",
+      averageLabel: "සාමාන්‍ය ඇගයීම",
+      noReviews: "තවම ඇගයීම් නැත",
     },
     about: {
       title: "අප ගැන",
@@ -217,7 +236,7 @@ export const copy = {
       },
       {
         title: "පැහැදිලි ගාස්තුව",
-        body: "යන්න කලින් මිල එකඟයි",
+        body: "අවම ගාස්තු",
       },
       {
         title: "ඔබේ වාහනය",
