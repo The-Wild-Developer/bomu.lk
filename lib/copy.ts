@@ -10,7 +10,8 @@ export function navLabel(language: Language, id: string) {
   const labels = copy[language].nav;
 
   if (id === "contact-us") return labels.contact;
-  if (id === "home" || id === "about" || id === "reviews") return labels[id];
+  if (id === "home" || id === "about" || id === "charges" || id === "reviews")
+    return labels[id];
 
   return id;
 }
@@ -20,6 +21,7 @@ export const copy = {
     nav: {
       home: "Home",
       about: "About",
+      charges: "Charges",
       reviews: "Reviews",
       contact: "Contact Us",
     },
@@ -45,6 +47,45 @@ export const copy = {
       message: "Message",
       submit: "Send message",
       sent: "Message sent. We'll call you back.",
+    },
+    charges: {
+      title: "Charges",
+      lead: "Please refer to our charges and pickup policy below.",
+      groups: [
+        {
+          id: "booking",
+          title: "Booking charges",
+          items: [{ label: "First 20 KM", value: "Rs. 2,500" }],
+          note: "No additional charges will be applied for distances exceeding 20 KM.",
+        },
+        {
+          id: "waiting",
+          title: "Waiting charges",
+          items: [
+            { label: "First hour", value: "Free" },
+            { label: "Each additional hour", value: "Rs. 1,000" },
+          ],
+          note: "",
+        },
+        {
+          id: "discounts",
+          title: "Discounts",
+          items: [{ label: "First booking", value: "15% discount" }],
+          note: "",
+        },
+        {
+          id: "pickup",
+          title: "Pickup charges",
+          items: [
+            { label: "Colombo 1–15", value: "Free pickup" },
+            {
+              label: "All areas outside Colombo",
+              value: "A pickup fee will be charged",
+            },
+          ],
+          note: "",
+        },
+      ],
     },
     reviews: {
       title: "Reviews",
@@ -136,6 +177,7 @@ export const copy = {
     nav: {
       home: "මුල් පිටුව",
       about: "අප ගැන",
+      charges: "ගාස්තු",
       reviews: "ඇගයීම්",
       contact: "අප අමතන්න",
     },
@@ -162,6 +204,45 @@ export const copy = {
       submit: "පණිවිඩය යවන්න",
       sent: "පණිවිඩය ලැබුණා. අපි ඔබට ආපසු අමතනවා.",
     },
+    charges: {
+      title: "ගාස්තු",
+      lead: "අපේ ගාස්තු සහ ඔබව රැගෙන යාමේ ප්‍රතිපත්තිය පහතින් බලන්න.",
+      groups: [
+        {
+          id: "booking",
+          title: "වෙන්කිරීමේ ගාස්තු",
+          items: [{ label: "පළමු කි.මී. 20", value: "රු. 2,500" }],
+          note: "කි.මී. 20 ඉක්මවන දුර සඳහා අමතර ගාස්තු අය නොකෙරේ.",
+        },
+        {
+          id: "waiting",
+          title: "රැඳී සිටීමේ ගාස්තු",
+          items: [
+            { label: "පළමු පැය", value: "නොමිලේ" },
+            { label: "එක් එක් අමතර පැය", value: "රු. 1,000" },
+          ],
+          note: "",
+        },
+        {
+          id: "discounts",
+          title: "වට්ටම්",
+          items: [{ label: "පළමු වෙන්කිරීම", value: "15% වට්ටමක්" }],
+          note: "",
+        },
+        {
+          id: "pickup",
+          title: "පැමිණීමේ ගාස්තු",
+          items: [
+            { label: "කොළඹ 1–15", value: "නොමිලේ පැමිණීම" },
+            {
+              label: "කොළඹින් පිටත සියලු ප්‍රදේශ",
+              value: "පැමිණීමේ ගාස්තුවක් අය කෙරේ",
+            },
+          ],
+          note: "",
+        },
+      ],
+    },
     reviews: {
       title: "ඇගයීම්",
       lead: "ගමනට තරු දෙන්න, නැත්නම් ප්‍රතිචාරයක් ඔබන්න.",
@@ -171,8 +252,8 @@ export const copy = {
       thanks: "ඔබේ ඇගයීමට ස්තුතියි.",
       needStars: "කරුණාකර තරු ඇගයීමක් තෝරන්න.",
       saveError: "ඇගයීම සුරැකිය නොහැකි විය. නැවත උත්සාහ කරන්න.",
-      like: "Like",
-      dislike: "Dislike",
+      like: "කැමතියි",
+      dislike: "අකමැතියි",
       love: "ආදරය",
       sad: "දුක",
       angry: "කේන්තිය",

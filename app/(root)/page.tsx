@@ -9,6 +9,7 @@ import HeroContent from "@/ui/hero/heroContent";
 import Features from "@/ui/features";
 import AboutSection from "@/ui/about";
 import DriveSection from "@/ui/drive";
+import ChargesSection from "@/ui/charges";
 import ReviewsSection from "@/ui/reviews";
 import ContactForm from "@/ui/contact";
 import PromoBanner from "@/ui/promoBanner";
@@ -46,6 +47,8 @@ export default function Home() {
       <DriveSection />
 
       <BannerVideo />
+
+      <ChargesSection />
 
       <ReviewsSection />
 

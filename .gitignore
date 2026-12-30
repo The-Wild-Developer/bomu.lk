@@ -34,8 +34,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# sqlite review database
-/data/*.sqlite
-/data/*.sqlite-wal
-/data/*.sqlite-shm

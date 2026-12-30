@@ -15,6 +15,7 @@ export interface NavLinkProps {
 export const sectionLinks: NavLinkProps[] = [
   { id: "home", path: "#home", name: "Home" },
   { id: "about", path: "#about", name: "About" },
+  { id: "charges", path: "#charges", name: "Charges" },
   { id: "reviews", path: "#reviews", name: "Reviews" },
   { id: "contact-us", path: "#contact", name: "Contact Us" },
 ];

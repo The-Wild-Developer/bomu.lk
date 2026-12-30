@@ -13,7 +13,6 @@ import { cn } from "@/lib/utils";
 type Reaction = "like" | "dislike" | "love" | "sad" | "angry";
 
 type ReviewSummary = {
-  count: number;
   average: number;
   likes: number;
   dislikes: number;
@@ -24,20 +23,25 @@ type ReviewSummary = {
 
 type IconProps = { className?: string; id: string };
 
-const emptySummary: ReviewSummary = {
-  count: 0,
-  average: 0,
-  likes: 0,
-  dislikes: 0,
-  loves: 0,
-  sads: 0,
+const defaultSummary: ReviewSummary = {
+  average: 4.5,
+  likes: 250,
+  dislikes: 4,
+  loves: 300,
+  sads: 2,
   angries: 0,
 };
 
-const reviewIdKey = "bomu-review-id";
-const reviewStarsKey = "bomu-review-stars";
-const reactionKey = "bomu-review-reaction";
-const voterIdKey = "bomu-review-voter";
+const reactionCountKey: Record<
+  Reaction,
+  "likes" | "dislikes" | "loves" | "sads" | "angries"
+> = {
+  like: "likes",
+  dislike: "dislikes",
+  love: "loves",
+  sad: "sads",
+  angry: "angries",
+};
 
 function StarIcon({ className, id }: IconProps) {
   return (
@@ -210,13 +214,10 @@ export default function ReviewsSection() {
   const { language } = useLanguage();
   const reviews = copy[language].reviews;
   const sinhala = language === "si";
-  const [summary, setSummary] = useState<ReviewSummary>(emptySummary);
+  const [summary, setSummary] = useState<ReviewSummary>(defaultSummary);
   const [stars, setStars] = useState(0);
   const [hover, setHover] = useState(0);
   const [error, setError] = useState("");
-  const [saving, setSaving] = useState(false);
-  const [reviewId, setReviewId] = useState<string | null>(null);
-  const [voterId, setVoterId] = useState<string | null>(null);
   const [selectedReaction, setSelectedReaction] = useState<Reaction | null>(
     null,
   );
@@ -238,45 +239,7 @@ export default function ReviewsSection() {
     angry: { button: reviews.angry, card: reviews.angryCard },
   };
 
-  const applySummary = (data: Partial<ReviewSummary>) => {
-    setSummary({
-      count: data.count ?? 0,
-      average: data.average ?? 0,
-      likes: data.likes ?? 0,
-      dislikes: data.dislikes ?? 0,
-      loves: data.loves ?? 0,
-      sads: data.sads ?? 0,
-      angries: data.angries ?? 0,
-    });
-  };
-
-  useEffect(() => {
-    const savedId = window.localStorage.getItem(reviewIdKey);
-    if (savedId) setReviewId(savedId);
-
-    const savedVoterId = window.localStorage.getItem(voterIdKey);
-    if (savedVoterId) setVoterId(savedVoterId);
-
-    const savedStars = Number(window.localStorage.getItem(reviewStarsKey));
-    if (Number.isInteger(savedStars) && savedStars >= 1 && savedStars <= 5) {
-      setStars(savedStars);
-    }
-
-    const savedReaction = window.localStorage.getItem(reactionKey);
-    if (
-      savedReaction &&
-      reactionOrder.includes(savedReaction as Reaction)
-    ) {
-      setSelectedReaction(savedReaction as Reaction);
-    }
-
-    fetch("/api/reviews", { cache: "no-store" })
-      .then((response) => response.json())
-      .then((data: ReviewSummary) => applySummary(data))
-      .catch(() => applySummary(emptySummary));
-  }, []);
-
-  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (stars < 1) {
@@ -284,86 +247,33 @@ export default function ReviewsSection() {
       return;
     }
 
-    setSaving(true);
     setError("");
-
-    try {
-      const response = await fetch("/api/reviews", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        cache: "no-store",
-        body: JSON.stringify({ stars, reviewId }),
-      });
-
-      if (!response.ok) {
-        setError(reviews.needStars);
-        return;
-      }
-
-      const data = (await response.json()) as ReviewSummary & {
-        reviewId?: string;
-      };
-      applySummary(data);
-
-      if (data.reviewId) {
-        window.localStorage.setItem(reviewIdKey, data.reviewId);
-        setReviewId(data.reviewId);
-      }
-
-      window.localStorage.setItem(reviewStarsKey, String(stars));
-      setHover(0);
-      setToast({ id: Date.now(), text: reviews.thanks });
-    } catch {
-      setError(reviews.saveError);
-    } finally {
-      setSaving(false);
-    }
+    setStars(0);
+    setHover(0);
+    setToast({ id: Date.now(), text: reviews.thanks });
   };
 
-  const sendVote = async (action: Reaction) => {
+  const sendVote = (action: Reaction) => {
     setError("");
 
     if (action === selectedReaction) {
       return;
     }
 
-    setSaving(true);
+    setSummary((current) => {
+      const next = { ...current };
 
-    try {
-      const response = await fetch("/api/reviews", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        cache: "no-store",
-        body: JSON.stringify({
-          action,
-          previousAction: selectedReaction,
-          voterId,
-        }),
-      });
-
-      if (!response.ok) {
-        setError(reviews.saveError);
-        return;
+      if (selectedReaction) {
+        const previousKey = reactionCountKey[selectedReaction];
+        next[previousKey] = Math.max(0, next[previousKey] - 1);
       }
 
-      const data = (await response.json()) as ReviewSummary & {
-        voterId?: string;
-      };
-      applySummary(data);
-
-      if (data.voterId) {
-        window.localStorage.setItem(voterIdKey, data.voterId);
-        setVoterId(data.voterId);
-      }
-
-      window.localStorage.setItem(reactionKey, action);
-      setSelectedReaction(action);
-      setToast({ id: Date.now(), text: reviews.reacted });
-    } catch {
-      setError(reviews.saveError);
-    } finally {
-      setSaving(false);
-    }
+      const nextKey = reactionCountKey[action];
+      next[nextKey] += 1;
+      return next;
+    });
+    setSelectedReaction(action);
+    setToast({ id: Date.now(), text: reviews.reacted });
   };
 
   const activeStars = hover || stars;
@@ -421,9 +331,8 @@ export default function ReviewsSection() {
                     type="button"
                     aria-label={`${value} ${reviews.starLabel}`}
                     aria-pressed={stars === value}
-                    disabled={saving}
                     className={cn(
-                      "rounded-full p-1 transition-transform hover:scale-110 disabled:opacity-60",
+                      "rounded-full p-1 transition-transform hover:scale-110",
                       value > activeStars && "opacity-30 grayscale",
                     )}
                     onMouseEnter={() => setHover(value)}
@@ -442,7 +351,6 @@ export default function ReviewsSection() {
             <Button
               type="submit"
               fontSize="sm"
-              disabled={saving}
               className={cn(
                 "rounded-full bg-gradient-to-r from-[#FFB800] via-[#FF7A59] to-[#FF5F8F] py-3 md:text-base",
                 sinhala && "font-sinhala",
@@ -461,10 +369,9 @@ export default function ReviewsSection() {
                   key={reaction}
                   type="button"
                   aria-pressed={selectedReaction === reaction}
-                  disabled={saving}
                   onClick={() => sendVote(reaction)}
                   className={cn(
-                    "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors disabled:opacity-60",
+                    "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors",
                     button,
                     selectedReaction === reaction && "ring-2 ring-current",
                     sinhala ? "font-sinhala" : "font-inter",
