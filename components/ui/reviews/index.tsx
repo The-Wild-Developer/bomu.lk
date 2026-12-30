@@ -37,6 +37,7 @@ const emptySummary: ReviewSummary = {
 const reviewIdKey = "bomu-review-id";
 const reviewStarsKey = "bomu-review-stars";
 const reactionKey = "bomu-review-reaction";
+const voterIdKey = "bomu-review-voter";
 
 function StarIcon({ className, id }: IconProps) {
   return (
@@ -215,6 +216,7 @@ export default function ReviewsSection() {
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [reviewId, setReviewId] = useState<string | null>(null);
+  const [voterId, setVoterId] = useState<string | null>(null);
   const [selectedReaction, setSelectedReaction] = useState<Reaction | null>(
     null,
   );
@@ -252,6 +254,9 @@ export default function ReviewsSection() {
     const savedId = window.localStorage.getItem(reviewIdKey);
     if (savedId) setReviewId(savedId);
 
+    const savedVoterId = window.localStorage.getItem(voterIdKey);
+    if (savedVoterId) setVoterId(savedVoterId);
+
     const savedStars = Number(window.localStorage.getItem(reviewStarsKey));
     if (Number.isInteger(savedStars) && savedStars >= 1 && savedStars <= 5) {
       setStars(savedStars);
@@ -265,7 +270,7 @@ export default function ReviewsSection() {
       setSelectedReaction(savedReaction as Reaction);
     }
 
-    fetch("/api/reviews")
+    fetch("/api/reviews", { cache: "no-store" })
       .then((response) => response.json())
       .then((data: ReviewSummary) => applySummary(data))
       .catch(() => applySummary(emptySummary));
@@ -286,6 +291,7 @@ export default function ReviewsSection() {
       const response = await fetch("/api/reviews", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        cache: "no-store",
         body: JSON.stringify({ stars, reviewId }),
       });
 
@@ -327,9 +333,11 @@ export default function ReviewsSection() {
       const response = await fetch("/api/reviews", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        cache: "no-store",
         body: JSON.stringify({
           action,
           previousAction: selectedReaction,
+          voterId,
         }),
       });
 
@@ -338,7 +346,16 @@ export default function ReviewsSection() {
         return;
       }
 
-      applySummary((await response.json()) as ReviewSummary);
+      const data = (await response.json()) as ReviewSummary & {
+        voterId?: string;
+      };
+      applySummary(data);
+
+      if (data.voterId) {
+        window.localStorage.setItem(voterIdKey, data.voterId);
+        setVoterId(data.voterId);
+      }
+
       window.localStorage.setItem(reactionKey, action);
       setSelectedReaction(action);
       setToast({ id: Date.now(), text: reviews.reacted });

@@ -80,7 +80,7 @@ export const copy = {
         "Call us from where you are: the bar, the party, the wedding, or a friend's house. A sober driver arrives at that spot and takes charge of your vehicle.",
         "Hand over the keys and sit back. Our driver takes the wheel of your own car and drives you home, or to wherever else you need to go.",
         "Your vehicle doesn't stay parked overnight, and you don't need to go back for it the next morning. You and your car arrive together.",
-        "Friends who came with you can ride along in your car. The fare is shown before we set off.",
+        "Friends who came with you can ride along in your car. A minimum fare applies.",
       ],
       details: [
         {
@@ -97,7 +97,7 @@ export const copy = {
         },
         {
           title: "Clear fare",
-          body: "The price is agreed before we set off.",
+          body: "A minimum fare applies.",
         },
       ],
     },
@@ -196,7 +196,7 @@ export const copy = {
         "ඔබ ඉන්න තැන ඉඳන් අපිට කතා කරන්න: බාර් එක, සාදය, මංගල උත්සවය හෝ යාළුවෙක්ගේ ගෙදර. බී නැති රියදුරෙක් ඒ තැනටම ඇවිත් ඔබේ වාහනය භාරගන්නවා.",
         "යතුරු දීලා සැනසිල්ලේ ඉන්න. අපේ රියදුරා ඔබේම වාහනය පදවලා ඔබව ගෙදරට හෝ ඔබට යන්න ඕන වෙනත් ඕනෑම තැනකට ගෙනියනවා.",
         "ඔබේ වාහනය රෑ පුරා එහේ නවත්තලා තියන්න ඕන නැහැ. පහුවදා උදේ ඒක ගන්න ආයෙත් යන්නත් ඕන නැහැ. ඔබයි ඔබේ වාහනයයි එකට ගෙදර එනවා.",
-        "ඔබත් එක්ක ආ යාළුවන්ටත් ඔබේ වාහනයේම එන්න පුළුවන්. පිටත් වෙන්න කලින් ගාස්තුව පෙන්වනවා.",
+        "ඔබත් එක්ක ආ යාළුවන්ටත් ඔබේ වාහනයේම එන්න පුළුවන්. අවම ගාස්තුවක් තියෙනවා.",
       ],
       details: [
         {
@@ -213,7 +213,7 @@ export const copy = {
         },
         {
           title: "පැහැදිලි ගාස්තුව",
-          body: "පිටත් වෙන්න කලින් මිල එකඟ වෙනවා.",
+          body: "අවම ගාස්තුවක් තියෙනවා.",
         },
       ],
     },
